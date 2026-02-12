@@ -10,9 +10,9 @@
             const menu = document.getElementById(menuId);
             const arrow = document.getElementById('arrow-' + menuId);
             
-            // Close other open menus
+            // Close other open menus (excluding parents of the current menu)
             document.querySelectorAll('[id^="menu-"]').forEach(el => {
-                if (el.id !== menuId && !el.classList.contains('hidden')) {
+                if (el.id !== menuId && !el.classList.contains('hidden') && !el.contains(menu)) {
                     el.classList.add('hidden');
                     const otherArrow = document.getElementById('arrow-' + el.id);
                     if (otherArrow) otherArrow.classList.remove('rotate-180');
