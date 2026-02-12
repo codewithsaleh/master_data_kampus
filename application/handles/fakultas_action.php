@@ -51,5 +51,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_fakultas'])) {
 // Fetch Data
 $fakultas_data = $fakultasController->index();
 
+// Fetch Prodi Data for Detail View
+require_once __DIR__ . '/../controllers/ProdiController.php';
+$prodiController = new ProdiController($pdo);
+$all_prodi = $prodiController->index();
+
+// Group Prodi by Fakultas ID
+$prodi_by_fakultas = [];
+foreach ($all_prodi as $prodi) {
+    $prodi_by_fakultas[$prodi['fakultas_id']][] = $prodi;
+}
+
 
 ?>
